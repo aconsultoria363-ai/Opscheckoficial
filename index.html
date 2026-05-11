@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPS CHECK — Gestão Operacional</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<style>
+  * { font-family: 'Inter', sans-serif; }
+  :root {
+    --bg: #0F172A;
+    --card: #1E293B;
+    --card2: #263244;
+    --border: #334155;
+    --primary: #3B82F6;
+    --success: #22C55E;
+    --warning: #EAB308;
+    --danger: #EF4444;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+  }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--card); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* Animations */
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slideIn { from { transform: translateX(-20px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes pulse { 0%,100%{ opacity:1 } 50%{ opacity:.5 } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes toastIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes toastOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(120%); opacity: 0; } }
+
+  .fade-in { animation: fadeIn 0.3s ease forwards; }
+  .slide-in { animation: slideIn 0.3s ease forwards; }
+  .spin { animation: spin 1s linear infinite; }
+  .pulse { animation: pulse 2s ease infinite; }
+
+  /* Cards */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  .card2 { background: var(--card2); border: 1px solid var(--border); border-radius: 10px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 8px; font-weight: 500; font-size: 14px; cursor: pointer; transition: all 0.2s; border: none; outline: none; }
+  .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-success { background: var(--success); color: white; }
+  .btn-danger { background: var(--danger); color: white; }
+  .btn-warning { background: var(--warning); color: #1a1a1a; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--card2); color: var(--text); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 12px 24px; font-size: 16px; }
+  .btn-block { width: 100%; justify-content: center; }
+
+  /* Form elements */
+  .input { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; color: var(--text); width: 100%; font-size: 14px; outline: none; transition: border-color 0.2s; }
+  .input:focus { border-color: var(--primary); }
+  .input::placeholder { color: var(--muted); }
+  .label { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; display: block; }
+  select.input option { background: var(--card); }
+  textarea.input { resize: vertical; min-height: 80px; }
+
+  /* Sidebar */
+  #sidebar { width: 240px; min-height: 100vh; background: var(--card); border-right: 1px solid var(--border); transition: width 0.3s; position: fixed; top: 0; left: 0; z-index: 100; overflow: hidden; }
+  #sidebar.collapsed { width: 64px; }
+  #sidebar.collapsed .sidebar-label { display: none; }
+  #sidebar.collapsed .sidebar-logo-text { display: none; }
+  #main-content { margin-left: 240px; transition: margin-left 0.3s; min-height: 100vh; }
+  #main-content.sidebar-collapsed { margin-left: 64px; }
+  @media (max-width: 768px) {
+    #sidebar { width: 0; transform: translateX(-100%); }
+    #sidebar.mobile-open { width: 240px; transform: translateX(0); }
+    #main-content { margin-left: 0 !important; }
+    .mobile-overlay { display: block !important; }
+  }
+  .sidebar-item { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: 14px; font-weight: 500; transition: all 0.2s; margin: 2px 8px; }
+  .sidebar-item:hover { background: var(--card2); color: var(--text); }
+  .sidebar-item.active { background: rgba(59,130,246,0.15); color: var(--primary); border-left: 3px solid var(--primary); margin-left: 5px; }
+  .sidebar-item i { width: 20px; text-align: center; flex-shrink: 0; }
+
+  /* Navbar */
+  .navbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+
+  /* Status badges */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-pending { background: rgba(239,68,68,0.15); color: #EF4444; }
+  .badge-progress { background: rgba(234,179,8,0.15); color: #EAB308; }
+  .badge-done { background: rgba(34,197,94,0.15); color: #22C55E; }
+  .badge-approved { background: rgba(59,130,246,0.15); color: #3B82F6; }
+  .badge-rejected { background: rgba(239,68,68,0.15); color: #EF4444; }
+  .badge-late { background: rgba(148,163,184,0.15); color: #94A3B8; }
+  .badge-alta { background: rgba(239,68,68,0.15); color: #EF4444; }
+  .badge-media { background: rgba(234,179,8,0.15); color: #EAB308; }
+  .badge-baixa { background: rgba(34,197,94,0.15); color: #22C55E; }
+
+  /* Priority bar */
+  .priority-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Progress bar */
+  .progress-bar { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+  /* Modal */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+  .modal { background: var(--card); border: 1px solid var(--border); border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; animation: fadeIn 0.2s ease; }
+
+  /* Toast */
+  #toast-container { position: fixed; top: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+  .toast { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 10px; min-width: 280px; max-width: 380px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); animation: toastIn 0.3s ease; font-size: 14px; }
+  .toast.out { animation: toastOut 0.3s ease forwards; }
+  .toast-success { background: #14532d; border-left: 4px solid var(--success); }
+  .toast-error { background: #450a0a; border-left: 4px solid var(--danger); }
+  .toast-info { background: #1e3a5f; border-left: 4px solid var(--primary); }
+  .toast-warning { background: #451a03; border-left: 4px solid var(--warning); }
+
+  /* Notification dropdown */
+  .notif-dropdown { position: absolute; top: calc(100% + 8px); right: 0; width: 340px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); z-index: 200; overflow: hidden; animation: fadeIn 0.2s ease; }
+
+  /* Photo upload area */
+  .upload-area { border: 2px dashed var(--border); border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; transition: all 0.2s; }
+  .upload-area:hover { border-color: var(--primary); background: rgba(59,130,246,0.05); }
+  .upload-area.drag-over { border-color: var(--primary); background: rgba(59,130,246,0.1); }
+
+  /* Area map grid */
+  .area-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+
+  /* Skeleton */
+  .skeleton { background: linear-gradient(90deg, var(--card2) 25%, var(--border) 50%, var(--card2) 75%); background-size: 200% 100%; animation: skeleton-load 1.5s infinite; border-radius: 6px; }
+  @keyframes skeleton-load { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* Tabs */
+  .tab-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .tab-btn { padding: 10px 16px; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  /* Stat cards */
+  .stat-card { padding: 20px; border-radius: 12px; display: flex; flex-direction: column; gap: 8px; }
+
+  /* Area card on map */
+  .area-map-card { padding: 14px; border-radius: 10px; cursor: pointer; transition: all 0.2s; border: 1px solid var(--border); }
+  .area-map-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.3); }
+
+  /* Timeline */
+  .timeline-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(51,65,85,0.5); }
+  .timeline-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+
+  /* Login */
+  .login-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 40px; width: 100%; max-width: 420px; }
+
+  /* Table */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th { background: var(--card2); padding: 10px 14px; text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .data-table td { padding: 12px 14px; border-bottom: 1px solid rgba(51,65,85,0.5); font-size: 14px; vertical-align: middle; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  /* Photo grid */
+  .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+  .photo-thumb { aspect-ratio: 1; border-radius: 8px; overflow: hidden; position: relative; cursor: pointer; }
+  .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Mobile task card */
+  .task-card-mobile { border-radius: 12px; overflow: hidden; }
+  .task-card-mobile .priority-bar { height: 4px; }
+
+  /* Switcher role */
+  .role-switcher { display: flex; gap: 6px; padding: 4px; background: var(--card2); border-radius: 8px; }
+  .role-btn { padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer; color: var(--muted); transition: all 0.2s; }
+  .role-btn.active { background: var(--primary); color: white; }
+</style>
+</head>
+<body>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Mobile Overlay -->
+<div class="mobile-overlay hidden fixed inset-0 bg-black/50 z-90" onclick="closeMobileSidebar()"></div>
+
+<!-- APP ROOT -->
+<div id="app">
+  <!-- Login Screen -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center p-4">
+    <div class="login-card fade-in">
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-blue-500/20 mb-4">
+          <i class="fas fa-clipboard-check text-3xl text-blue-400"></i>
+        </div>
+        <h1 class="text-2xl font-bold text-white">OPS CHECK</h1>
+        <p class="text-sm text-slate-400 mt-1">Sistema de Gestão Operacional</p>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="label">E-mail</label>
+          <input id="login-email" type="email" class="input" placeholder="seu@email.com" value="admin@opscheck.com">
+        </div>
+        <div>
+          <label class="label">Senha</label>
+          <div class="relative">
+            <input id="login-password" type="password" class="input pr-10" placeholder="••••••••" value="admin123">
+            <button onclick="togglePasswordVis()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white">
+              <i class="fas fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+        <button onclick="doLogin()" class="btn btn-primary btn-block btn-lg mt-2" id="login-btn">
+          <i class="fas fa-sign-in-alt"></i> Entrar
+        </button>
+      </div>
+
+      <div class="mt-6 p-4 rounded-lg bg-slate-800/50 border border-slate-700">
+        <p class="text-xs text-slate-400 font-semibold mb-2">👤 Usuários de demonstração:</p>
+        <div class="space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-blue-400 font-medium">Admin</span>
+            <span class="text-slate-400">admin@opscheck.com / admin123</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-purple-400 font-medium">Supervisor</span>
+            <span class="text-slate-400">supervisor@opscheck.com / super123</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-green-400 font-medium">Cozinha T1</span>
+            <span class="text-slate-400">cozinha1@opscheck.com / colab123</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-orange-400 font-medium">Bar T1</span>
+            <span class="text-slate-400">bar1@opscheck.com / colab123</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-2">Clique nos usuários para preencher automaticamente:</p>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <button onclick="fillLogin('admin@opscheck.com','admin123')" class="btn btn-ghost btn-sm">Admin</button>
+          <button onclick="fillLogin('supervisor@opscheck.com','super123')" class="btn btn-ghost btn-sm">Supervisor</button>
+          <button onclick="fillLogin('cozinha1@opscheck.com','colab123')" class="btn btn-ghost btn-sm">Cozinha</button>
+          <button onclick="fillLogin('bar1@opscheck.com','colab123')" class="btn btn-ghost btn-sm">Bar</button>
+        </div>
+      </div>
+
+      <!-- Rodapé de licença na tela de login -->
+      <div class="mt-5 pt-4 border-t border-slate-700 text-center">
+        <p style="font-size:10px;color:#475569;">
+          <i class="fas fa-lock" style="color:#3B82F6;font-size:9px"></i>
+          Uso exclusivo — Licenciado para uso interno
+        </p>
+        <p style="font-size:10px;color:#334155;margin-top:2px;">
+          <strong style="color:#475569">Administra Simples</strong> &copy; 2026 &nbsp;|&nbsp;
+          <button onclick="openTermoLicencaLogin()" style="background:none;border:none;color:#475569;cursor:pointer;text-decoration:underline;font-size:10px;padding:0">Termo de Licença</button>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App (hidden until logged in) -->
+  <div id="main-app" class="hidden">
+    <!-- Sidebar -->
+    <nav id="sidebar">
+      <div class="p-4 border-b border-slate-700">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+            <i class="fas fa-clipboard-check text-blue-400 text-sm"></i>
+          </div>
+          <div class="sidebar-logo-text">
+            <div class="font-bold text-white text-sm leading-tight">OPS CHECK</div>
+            <div class="text-xs text-slate-500">Administra Simples</div>
+          </div>
+        </div>
+      </div>
+      <div class="p-3 space-y-1" id="sidebar-menu">
+        <!-- Rendered by JS -->
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div id="main-content">
+      <!-- Navbar -->
+      <div class="navbar">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="btn btn-ghost btn-sm p-2">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div>
+            <h2 class="font-semibold text-white text-sm" id="page-title">Dashboard</h2>
+            <p class="text-xs text-slate-400" id="page-subtitle">Visão geral do sistema</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <!-- Notifications -->
+          <div class="relative">
+            <button onclick="toggleNotifications()" class="btn btn-ghost btn-sm p-2 relative">
+              <i class="fas fa-bell"></i>
+              <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-xs flex items-center justify-center font-bold">0</span>
+            </button>
+            <div id="notif-dropdown" class="notif-dropdown hidden">
+              <div class="flex items-center justify-between p-3 border-b border-slate-700">
+                <span class="font-semibold text-sm">Notificações</span>
+                <button onclick="markAllRead()" class="text-xs text-blue-400 hover:underline">Marcar todas lidas</button>
+              </div>
+              <div id="notif-list" class="max-h-72 overflow-y-auto"></div>
+            </div>
+          </div>
+          <!-- User Menu -->
+          <div class="flex items-center gap-2">
+            <div id="user-avatar" class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-sm font-bold"></div>
+            <div class="hidden sm:block">
+              <div class="text-sm font-medium" id="user-name-nav">-</div>
+              <div class="text-xs text-slate-400" id="user-role-nav">-</div>
+            </div>
+            <button onclick="doLogout()" class="btn btn-ghost btn-sm p-2 ml-1" title="Sair">
+              <i class="fas fa-sign-out-alt text-slate-400"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Content -->
+      <div id="page-content" class="p-4 md:p-6"></div>
+
+      <!-- RODAPÉ DE LICENÇA -->
+      <footer style="background:#0a1120;border-top:1px solid #1e293b;padding:10px 20px;" class="flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p style="font-size:11px;color:#475569;" class="text-center sm:text-left">
+          <i class="fas fa-lock" style="color:#3B82F6"></i>
+          <strong style="color:#64748b">Uso exclusivo</strong> — Licenciado para uso interno
+          &nbsp;|&nbsp;
+          <strong style="color:#64748b">Administra Simples</strong> &copy; 2026
+        </p>
+        <button onclick="openTermoLicenca()" style="font-size:11px;color:#475569;background:none;border:none;cursor:pointer;text-decoration:underline;padding:0" class="hover:text-slate-300 transition">
+          <i class="fas fa-file-contract"></i> Termo de Licença de Uso
+        </button>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<!-- Global Modal -->
+<div id="global-modal" class="modal-overlay hidden" onclick="closeModalOnOverlay(event)">
+  <div class="modal" id="modal-content">
+    <!-- filled by JS -->
+  </div>
+</div>
+
+<!-- Photo Lightbox -->
+<div id="lightbox" class="modal-overlay hidden" onclick="closeLightbox()">
+  <div class="relative max-w-3xl w-full">
+    <img id="lightbox-img" src="" class="w-full rounded-xl" alt="Foto">
+    <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white btn btn-ghost btn-sm">
+      <i class="fas fa-times"></i> Fechar
+    </button>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

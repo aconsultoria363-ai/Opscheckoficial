@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPS CHECK — Guia Completo de Uso</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+<style>
+  * { font-family: 'Inter', sans-serif; }
+  body { background: #0F172A; color: #F1F5F9; }
+  ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #1E293B; } ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  .card { background: #1E293B; border: 1px solid #334155; border-radius: 12px; }
+  .card2 { background: #263244; border: 1px solid #334155; border-radius: 8px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .step-circle { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; flex-shrink: 0; }
+  .step-line { width: 2px; background: #334155; flex: 1; min-height: 20px; margin: 4px auto; }
+  .section-title { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+  .section-sub { font-size: 14px; color: #94A3B8; margin-bottom: 20px; }
+  .highlight { border-left: 4px solid; padding: 14px 16px; border-radius: 0 10px 10px 0; margin: 12px 0; }
+  .highlight-blue { border-color: #3B82F6; background: rgba(59,130,246,0.08); }
+  .highlight-green { border-color: #22C55E; background: rgba(34,197,94,0.08); }
+  .highlight-yellow { border-color: #EAB308; background: rgba(234,179,8,0.08); }
+  .highlight-red { border-color: #EF4444; background: rgba(239,68,68,0.08); }
+  .nav-link { padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: 500; color: #94A3B8; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+  .nav-link:hover, .nav-link.active { background: rgba(59,130,246,0.15); color: #60A5FA; }
+  .mockup { background: #0F172A; border: 1px solid #334155; border-radius: 10px; overflow: hidden; }
+  .mockup-bar { background: #1E293B; padding: 8px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #334155; }
+  .mockup-dot { width: 10px; height: 10px; border-radius: 50%; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(8px) } to { opacity:1; transform:translateY(0) } }
+  .fade-in { animation: fadeIn 0.4s ease; }
+  .accordion-btn { width: 100%; text-align: left; padding: 14px 16px; background: #1E293B; border: 1px solid #334155; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-weight: 600; transition: all 0.2s; color: #F1F5F9; }
+  .accordion-btn:hover { background: #263244; }
+  .accordion-body { display: none; padding: 16px; background: #263244; border: 1px solid #334155; border-top: none; border-radius: 0 0 10px 10px; }
+  .accordion-body.open { display: block; animation: fadeIn 0.2s ease; }
+  @media print { body { background: white; color: #111; } .card, .card2 { background: #f8f9fa; border-color: #dee2e6; } .no-print { display: none !important; } }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- TOP NAV -->
+<div class="sticky top-0 z-50 bg-slate-900/95 backdrop-blur border-b border-slate-700 no-print">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center">
+        <i class="fas fa-clipboard-check text-blue-400 text-sm"></i>
+      </div>
+      <span class="font-bold text-white text-sm">OPS CHECK</span>
+      <span class="text-slate-400 text-sm hidden sm:inline">— Guia Completo de Uso</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="window.print()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-sm font-medium transition">
+        <i class="fas fa-print"></i> Imprimir
+      </button>
+      <a href="index.html" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-sm font-medium transition text-white">
+        <i class="fas fa-arrow-left"></i> Voltar ao App
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-6xl mx-auto px-4 py-8 flex gap-8">
+
+  <!-- SIDEBAR (desktop) -->
+  <aside class="hidden lg:block w-52 flex-shrink-0 no-print">
+    <div class="sticky top-20 card p-3 space-y-0.5">
+      <p class="text-xs font-bold text-slate-500 uppercase tracking-wider px-3 py-2">Navegação</p>
+      <a class="nav-link" href="#s-publicar"><i class="fas fa-rocket"></i> 1. Publicar</a>
+      <a class="nav-link" href="#s-acesso"><i class="fas fa-sign-in-alt"></i> 2. Primeiro Acesso</a>
+      <a class="nav-link" href="#s-config"><i class="fas fa-cogs"></i> 3. Configuração</a>
+      <a class="nav-link" href="#s-pops"><i class="fas fa-file-pdf"></i> 4. Upload POPs</a>
+      <a class="nav-link" href="#s-checklist"><i class="fas fa-magic"></i> 5. Gerar Checklist</a>
+      <a class="nav-link" href="#s-supervisor"><i class="fas fa-eye"></i> 6. Supervisor</a>
+      <a class="nav-link" href="#s-colaborador"><i class="fas fa-user"></i> 7. Colaborador</a>
+      <a class="nav-link" href="#s-treinamento"><i class="fas fa-graduation-cap"></i> 8. Treinamento</a>
+      <a class="nav-link" href="#s-faq"><i class="fas fa-question-circle"></i> FAQ</a>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 min-w-0 space-y-14">
+
+    <!-- HERO -->
+    <div class="fade-in text-center py-8">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-blue-500/20 mb-5">
+        <i class="fas fa-clipboard-check text-5xl text-blue-400"></i>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-black text-white mb-3">Guia Completo<br><span class="text-blue-400">OPS CHECK</span></h1>
+      <p class="text-slate-400 text-base max-w-2xl mx-auto">Da publicação ao treinamento da equipe — tudo que você precisa para colocar o sistema em funcionamento no seu estabelecimento.</p>
+      <div class="flex flex-wrap justify-center gap-3 mt-5">
+        <span class="badge" style="background:rgba(34,197,94,0.15);color:#22C55E;font-size:13px;padding:6px 14px"><i class="fas fa-check"></i> Sem programação</span>
+        <span class="badge" style="background:rgba(59,130,246,0.15);color:#60A5FA;font-size:13px;padding:6px 14px"><i class="fas fa-mobile-alt"></i> Funciona no celular</span>
+        <span class="badge" style="background:rgba(234,179,8,0.15);color:#EAB308;font-size:13px;padding:6px 14px"><i class="fas fa-clock"></i> ~30 min para configurar</span>
+      </div>
+    </div>
+
+    <!-- ─── 1. PUBLICAR ───────────────────────────── -->
+    <section id="s-publicar">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-blue-500/20 text-blue-400">1</div>
+        <div>
+          <div class="section-title">🚀 Publicar o Sistema</div>
+          <div class="section-sub">Disponibilizar online para toda a equipe acessar</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-5">
+        <div class="highlight highlight-blue">
+          <p class="font-semibold text-blue-300 mb-1">O que é "publicar"?</p>
+          <p class="text-sm text-slate-300">Publicar gera um endereço de site (URL) real que qualquer pessoa acessa pelo celular ou computador sem instalar nada. É como criar um site para o seu restaurante.</p>
+        </div>
+        <div class="space-y-5">
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">1</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h3 class="font-bold text-white mb-1">Clique na aba <span class="text-green-400 bg-green-500/10 px-2 py-0.5 rounded">"Publish"</span> no topo do Genspark</h3>
+              <p class="text-sm text-slate-400">Fica ao lado das abas "Edit" e "Preview" no editor.</p>
+              <div class="mockup mt-3 max-w-sm">
+                <div class="mockup-bar">
+                  <div class="mockup-dot bg-red-500"></div><div class="mockup-dot bg-yellow-500"></div><div class="mockup-dot bg-green-500"></div>
+                  <div class="flex gap-1 ml-3">
+                    <span class="px-3 py-0.5 rounded text-xs bg-slate-700 text-slate-400">Edit</span>
+                    <span class="px-3 py-0.5 rounded text-xs bg-slate-700 text-slate-400">Preview</span>
+                    <span class="px-3 py-0.5 rounded text-xs bg-green-600 text-white font-bold">✦ Publish</span>
+                  </div>
+                </div>
+                <div class="p-3 text-xs text-slate-500">← clique aqui ↑</div>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">2</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h3 class="font-bold text-white mb-1">Clique em <span class="text-green-400">"Publish Now"</span> ou <span class="text-green-400">"Deploy"</span></h3>
+              <p class="text-sm text-slate-400">O sistema processa os arquivos em ~30 segundos e gera um link único.</p>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">3</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h3 class="font-bold text-white mb-1">Copie o link gerado</h3>
+              <div class="card2 p-3 mt-2 font-mono text-sm text-blue-400 break-all">https://seu-projeto.genspark.site</div>
+              <p class="text-xs text-slate-500 mt-1">Este será o endereço permanente do seu sistema</p>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">4</div></div>
+            <div class="flex-1">
+              <h3 class="font-bold text-white mb-2">Compartilhe com a equipe</h3>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="card2 p-3 text-center"><i class="fab fa-whatsapp text-2xl text-green-400 mb-1 block"></i><p class="text-xs font-semibold">WhatsApp</p><p class="text-xs text-slate-400">Grupo da equipe</p></div>
+                <div class="card2 p-3 text-center"><i class="fas fa-qrcode text-2xl text-blue-400 mb-1 block"></i><p class="text-xs font-semibold">QR Code</p><p class="text-xs text-slate-400"><a href="https://qr.io" target="_blank" class="text-blue-400 underline">qr.io</a> — cole na parede</p></div>
+                <div class="card2 p-3 text-center"><i class="fas fa-bookmark text-2xl text-yellow-400 mb-1 block"></i><p class="text-xs font-semibold">Favorito</p><p class="text-xs text-slate-400">Tela inicial do celular</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="highlight highlight-green">
+          <p class="text-sm font-semibold text-green-300"><i class="fas fa-lightbulb"></i> Adicionar à tela inicial do celular (vira um "app")</p>
+          <p class="text-sm text-slate-300 mt-1"><strong>iPhone (Safari):</strong> compartilhar → "Adicionar à Tela de Início"<br><strong>Android (Chrome):</strong> menu ⋮ → "Adicionar à tela inicial"</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 2. PRIMEIRO ACESSO ─────────────────────── -->
+    <section id="s-acesso">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-purple-500/20 text-purple-400">2</div>
+        <div>
+          <div class="section-title">🔑 Primeiro Acesso</div>
+          <div class="section-sub">Entrar no sistema pela primeira vez</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-4">
+        <div class="highlight highlight-yellow">
+          <p class="text-sm font-semibold text-yellow-300">⚠️ Importante: Troque a senha padrão!</p>
+          <p class="text-sm text-slate-300 mt-1">Após entrar com o Admin, vá em <strong>Usuários → editar Admin</strong> e troque a senha. Não compartilhe a senha de admin com colaboradores.</p>
+        </div>
+        <h3 class="font-bold text-white">Credenciais de administrador:</h3>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="card2 p-4 border border-purple-500/30"><p class="text-xs text-slate-400 mb-1">E-mail</p><p class="font-mono font-bold text-purple-300">admin@opscheck.com</p></div>
+          <div class="card2 p-4 border border-purple-500/30"><p class="text-xs text-slate-400 mb-1">Senha</p><p class="font-mono font-bold text-purple-300">admin123</p></div>
+        </div>
+        <div>
+          <p class="font-semibold text-sm text-white mb-2">Como administrador você terá acesso a:</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div class="card2 p-3 text-center"><i class="fas fa-chart-line text-blue-400 text-lg mb-1 block"></i><p class="text-xs font-semibold">Dashboard</p></div>
+            <div class="card2 p-3 text-center"><i class="fas fa-tasks text-green-400 text-lg mb-1 block"></i><p class="text-xs font-semibold">Tarefas</p></div>
+            <div class="card2 p-3 text-center"><i class="fas fa-file-alt text-yellow-400 text-lg mb-1 block"></i><p class="text-xs font-semibold">POPs</p></div>
+            <div class="card2 p-3 text-center"><i class="fas fa-building text-orange-400 text-lg mb-1 block"></i><p class="text-xs font-semibold">Áreas</p></div>
+            <div class="card2 p-3 text-center"><i class="fas fa-users text-pink-400 text-lg mb-1 block"></i><p class="text-xs font-semibold">Usuários</p></div>
+            <div class="card2 p-3 text-center"><i class="fas fa-chart-bar text-indigo-400 text-lg mb-1 block"></i><p class="text-xs font-semibold">Relatórios</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 3. CONFIGURAÇÃO ───────────────────────── -->
+    <section id="s-config">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-orange-500/20 text-orange-400">3</div>
+        <div>
+          <div class="section-title">⚙️ Configuração Inicial</div>
+          <div class="section-sub">O que fazer antes de liberar para os funcionários</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-6">
+
+        <div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-7 h-7 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center text-sm font-bold flex-shrink-0">A</div><h3 class="font-bold text-white">Cadastrar os funcionários</h3></div>
+          <p class="text-sm text-slate-400 mb-3 ml-10">Menu lateral → <strong class="text-white">Usuários → Novo Usuário</strong></p>
+          <div class="ml-10 card2 p-4 border-l-2 border-orange-500">
+            <p class="text-sm font-semibold text-white mb-2">Para cada funcionário, preencha:</p>
+            <div class="space-y-1.5 text-sm">
+              <div class="flex gap-2"><span class="text-orange-400 font-bold w-20 flex-shrink-0">Nome:</span><span class="text-slate-300">Nome completo do funcionário</span></div>
+              <div class="flex gap-2"><span class="text-orange-400 font-bold w-20 flex-shrink-0">E-mail:</span><span class="text-slate-300">Pode ser simples: <code class="bg-slate-700 px-1 rounded">maria.cozinha@opscheck.com</code></span></div>
+              <div class="flex gap-2"><span class="text-orange-400 font-bold w-20 flex-shrink-0">Senha:</span><span class="text-slate-300">Algo fácil de memorizar (ex: nome + 123)</span></div>
+              <div class="flex gap-2"><span class="text-orange-400 font-bold w-20 flex-shrink-0">Perfil:</span><span class="text-slate-300"><span style="color:#22C55E">Colaborador</span> para quem executa / <span style="color:#3B82F6">Supervisor</span> para quem monitora</span></div>
+              <div class="flex gap-2"><span class="text-orange-400 font-bold w-20 flex-shrink-0">Área:</span><span class="text-slate-300">Selecione a área + turno exato do funcionário</span></div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-700">
+
+        <div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-7 h-7 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center text-sm font-bold flex-shrink-0">B</div><h3 class="font-bold text-white">Verificar as 15 áreas pré-cadastradas</h3></div>
+          <p class="text-sm text-slate-400 mb-3 ml-10">Menu lateral → <strong class="text-white">Áreas & Turnos</strong> — todas já estão criadas:</p>
+          <div class="ml-10 grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-orange-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Cozinha</p><p class="text-xs text-slate-500">Turno 1 e 2</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-purple-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Bar</p><p class="text-xs text-slate-500">Turno 1 e 2</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-cyan-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Limpeza</p><p class="text-xs text-slate-500">Turno 1 e 2</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-green-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Salão</p><p class="text-xs text-slate-500">Turno 1 e 2</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-yellow-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Estoque</p><p class="text-xs text-slate-500">Turno 1 e 2</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-blue-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Caixa</p><p class="text-xs text-slate-500">Turno 1 e 2</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-slate-400 flex-shrink-0"></div><div><p class="text-xs font-semibold">Portaria</p><p class="text-xs text-slate-500">Único</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-red-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Segurança</p><p class="text-xs text-slate-500">Único</p></div></div>
+            <div class="card2 p-2 flex items-center gap-2"><div class="w-3 h-3 rounded-full bg-pink-500 flex-shrink-0"></div><div><p class="text-xs font-semibold">Gerência</p><p class="text-xs text-slate-500">Único</p></div></div>
+          </div>
+        </div>
+
+        <hr class="border-slate-700">
+
+        <div>
+          <div class="flex items-center gap-3 mb-3"><div class="w-7 h-7 rounded-full bg-orange-500/20 text-orange-400 flex items-center justify-center text-sm font-bold flex-shrink-0">C</div><h3 class="font-bold text-white">Entregue as credenciais aos funcionários</h3></div>
+          <p class="text-sm text-slate-400 mb-3 ml-10">Imprima e recorte um cartão para cada funcionário:</p>
+          <div class="ml-10 card border-2 border-dashed border-slate-500 p-5 max-w-sm">
+            <div class="text-center mb-3 border-b border-slate-600 pb-2">
+              <p class="font-black text-base text-white">📋 OPS CHECK — Acesso</p>
+            </div>
+            <div class="space-y-2 text-sm font-mono">
+              <div class="flex justify-between"><span class="text-slate-400">Nome:</span><span class="text-white">___________________</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">E-mail:</span><span class="text-white">___________________</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Senha:</span><span class="text-white">___________________</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Área:</span><span class="text-white">___________________</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Link:</span><span class="text-blue-400 text-xs">___________________</span></div>
+            </div>
+            <p class="text-xs text-slate-500 text-center mt-3">Guarde em local seguro</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 4. UPLOAD POPs ────────────────────────── -->
+    <section id="s-pops">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-red-500/20 text-red-400">4</div>
+        <div>
+          <div class="section-title">📄 Upload dos seus POPs em PDF</div>
+          <div class="section-sub">Adicione os documentos que você já tem — sem redigitar nada</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-5">
+        <div class="highlight highlight-green">
+          <p class="font-semibold text-green-300">✅ Upload real de PDF — sem reescrever o documento!</p>
+          <p class="text-sm text-slate-300 mt-1">Você carrega o PDF que já tem. Ele fica visível para todos os colaboradores dentro do app. Depois você cadastra os passos principais para gerar o checklist.</p>
+        </div>
+
+        <div class="space-y-5">
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-red-500/20 text-red-400 text-base">1</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">Menu lateral → <span class="text-red-400">POPs</span></h4>
+              <p class="text-sm text-slate-400 mt-1">Você verá a Biblioteca de Documentos com a norma RDC 216/2004 já disponível para consulta.</p>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-red-500/20 text-red-400 text-base">2</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">Clique em <span class="text-red-400">"Upload de PDF"</span></h4>
+              <p class="text-sm text-slate-400 mt-1">Clique na área de upload ou arraste o arquivo direto para lá. Máximo 8MB por arquivo.</p>
+              <div class="card2 p-4 mt-2 border-2 border-dashed border-red-500/40 text-center max-w-xs">
+                <i class="fas fa-file-pdf text-red-400 text-3xl mb-2 block"></i>
+                <p class="text-sm text-slate-300 font-medium">Clique ou arraste o PDF aqui</p>
+                <p class="text-xs text-slate-500 mt-1">Máx. 8MB • .pdf</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-red-500/20 text-red-400 text-base">3</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">Preencha as informações</h4>
+              <div class="mt-2 space-y-2">
+                <div class="flex gap-3 card2 p-2.5 text-sm items-start">
+                  <i class="fas fa-tag text-blue-400 mt-0.5 flex-shrink-0 w-4"></i>
+                  <div><strong class="text-white">Tipo:</strong> <span class="text-slate-300">POP, Norma ou Manual</span></div>
+                </div>
+                <div class="flex gap-3 card2 p-2.5 text-sm items-start">
+                  <i class="fas fa-heading text-green-400 mt-0.5 flex-shrink-0 w-4"></i>
+                  <div><strong class="text-white">Título:</strong> <span class="text-slate-300">Nome do documento (ex: POP de Higienização)</span></div>
+                </div>
+                <div class="flex gap-3 card2 p-2.5 text-sm items-start">
+                  <i class="fas fa-building text-orange-400 mt-0.5 flex-shrink-0 w-4"></i>
+                  <div><strong class="text-white">Área:</strong> <span class="text-slate-300">Para qual setor se aplica</span></div>
+                </div>
+                <div class="flex gap-3 card2 p-2.5 text-sm items-start border-l-2 border-purple-500">
+                  <i class="fas fa-list-ol text-purple-400 mt-0.5 flex-shrink-0 w-4"></i>
+                  <div><strong class="text-white">Passos do Procedimento:</strong> <span class="text-slate-300">Digite os passos principais (1 por linha). Estes serão usados para gerar o checklist. Não precisa copiar todo o PDF, apenas os itens que vão virar tarefas.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-red-500/20 text-red-400 text-base">4</div></div>
+            <div class="flex-1">
+              <h4 class="font-bold text-white">Clique em <span class="text-green-400">"Salvar"</span></h4>
+              <p class="text-sm text-slate-400 mt-1">O PDF fica armazenado na biblioteca. Qualquer funcionário pode abrir e ler o documento original a qualquer hora pelo celular — diretamente dentro do app.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="highlight highlight-yellow">
+          <p class="text-sm font-semibold text-yellow-300">💡 PDF maior que 8MB?</p>
+          <p class="text-sm text-slate-300 mt-1">Comprima gratuitamente em <a href="https://smallpdf.com/pt/compress-pdf" target="_blank" class="text-blue-400 underline">smallpdf.com</a> antes de fazer o upload. Documentos com muitas imagens pesam mais.</p>
+        </div>
+
+        <div class="highlight highlight-blue">
+          <p class="text-sm font-semibold text-blue-300">📋 8 POPs obrigatórios pela RDC 216/2004 — faça upload de cada um:</p>
+          <div class="mt-2 space-y-1">
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">1.</span><span>POP de Higienização de instalações, equipamentos e utensílios</span></div>
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">2.</span><span>POP de Controle de potabilidade da água</span></div>
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">3.</span><span>POP de Higiene e saúde dos manipuladores</span></div>
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">4.</span><span>POP de Manejo dos resíduos</span></div>
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">5.</span><span>POP de Manutenção preventiva e calibração de equipamentos</span></div>
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">6.</span><span>POP de Controle integrado de vetores e pragas urbanas</span></div>
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">7.</span><span>POP de Seleção de matérias-primas, ingredientes e embalagens</span></div>
+            <div class="flex gap-2 text-xs text-slate-300 py-1"><span class="text-blue-400 font-bold w-4">8.</span><span>POP de Programa de recolhimento de alimentos</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 5. GERAR CHECKLIST ─────────────────────── -->
+    <section id="s-checklist">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-purple-500/20 text-purple-400">5</div>
+        <div>
+          <div class="section-title">✨ Gerar Checklists dos POPs</div>
+          <div class="section-sub">Transforme os passos do documento em tarefas automáticas</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-5">
+        <div class="space-y-5">
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-purple-500/20 text-purple-400 text-base">1</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">No card do POP, clique em <span class="text-purple-400">"Checklist"</span></h4>
+              <p class="text-sm text-slate-400 mt-1">O sistema lê os passos cadastrados e os transforma em tarefas editáveis numa tela de revisão.</p>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-purple-500/20 text-purple-400 text-base">2</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">Revise e ajuste cada item</h4>
+              <div class="mt-2 space-y-1 text-sm text-slate-300">
+                <p><i class="fas fa-check-square text-green-400 w-5 inline"></i> Marcar/desmarcar itens que quer incluir</p>
+                <p><i class="fas fa-edit text-blue-400 w-5 inline"></i> Editar o texto de qualquer tarefa</p>
+                <p><i class="fas fa-building text-orange-400 w-5 inline"></i> Confirmar área e turno</p>
+                <p><i class="fas fa-flag text-red-400 w-5 inline"></i> Definir prioridade (Alta / Média / Baixa)</p>
+                <p><i class="fas fa-redo text-yellow-400 w-5 inline"></i> Definir frequência (Diária / Semanal / Mensal)</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-purple-500/20 text-purple-400 text-base">3</div></div>
+            <div class="flex-1">
+              <h4 class="font-bold text-white">Clique em <span class="text-green-400">"Criar Tarefas"</span></h4>
+              <p class="text-sm text-slate-400 mt-1">As tarefas aparecem imediatamente nos checklists dos colaboradores daquela área. Eles também recebem uma notificação automática.</p>
+            </div>
+          </div>
+        </div>
+        <div class="highlight highlight-green">
+          <p class="text-sm font-semibold text-green-300">✅ Resultado: cada tarefa tem link para o POP original</p>
+          <p class="text-sm text-slate-300 mt-1">O colaborador pode tocar em "Ver POP" dentro da tarefa para abrir o documento completo e saber exatamente como executar o procedimento.</p>
+        </div>
+        <div class="highlight highlight-blue">
+          <p class="text-sm font-semibold text-blue-300">💡 Também é possível criar tarefas manualmente</p>
+          <p class="text-sm text-slate-300 mt-1">Menu <strong>Tarefas → Nova Tarefa</strong>. Use para tarefas pontuais que não fazem parte de nenhum POP: "Verificar vazamento na pia", "Ligar para o fornecedor X", etc.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 6. SUPERVISOR ─────────────────────────── -->
+    <section id="s-supervisor">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-blue-500/20 text-blue-400">6</div>
+        <div>
+          <div class="section-title">👁️ Como o Supervisor Usa o Sistema</div>
+          <div class="section-sub">Monitoramento, notificações e aprovação de execuções</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="card2 p-4 border-l-2 border-blue-500">
+            <p class="font-bold text-sm mb-2"><i class="fas fa-chart-line text-blue-400"></i> Dashboard em tempo real</p>
+            <ul class="space-y-1 text-xs text-slate-300 list-disc list-inside">
+              <li>KPIs: tarefas concluídas, pendentes, conformidade %</li>
+              <li>Mapa de áreas colorido (verde/amarelo/vermelho)</li>
+              <li>Feed de atividade: quem fez o quê e quando</li>
+              <li>Lista de execuções aguardando aprovação</li>
+            </ul>
+          </div>
+          <div class="card2 p-4 border-l-2 border-green-500">
+            <p class="font-bold text-sm mb-2"><i class="fas fa-bell text-green-400"></i> Notificações automáticas</p>
+            <ul class="space-y-1 text-xs text-slate-300 list-disc list-inside">
+              <li>Sino com badge de não lidas no topo</li>
+              <li>Alerta quando colaborador conclui tarefa</li>
+              <li>Alerta de tarefas atrasadas</li>
+              <li>Atualização a cada 30 segundos</li>
+            </ul>
+          </div>
+          <div class="card2 p-4 border-l-2 border-yellow-500">
+            <p class="font-bold text-sm mb-2"><i class="fas fa-check-double text-yellow-400"></i> Aprovar / Rejeitar</p>
+            <ul class="space-y-1 text-xs text-slate-300 list-disc list-inside">
+              <li>Ver as fotos enviadas pelo colaborador</li>
+              <li>Ler as observações registradas</li>
+              <li>Aprovar com 1 clique ✅</li>
+              <li>Rejeitar com motivo obrigatório ⛔</li>
+            </ul>
+          </div>
+          <div class="card2 p-4 border-l-2 border-purple-500">
+            <p class="font-bold text-sm mb-2"><i class="fas fa-chart-bar text-purple-400"></i> Relatórios</p>
+            <ul class="space-y-1 text-xs text-slate-300 list-disc list-inside">
+              <li>Desempenho por área e turno</li>
+              <li>Histórico completo de execuções</li>
+              <li>Histórico de aprovações e rejeições</li>
+            </ul>
+          </div>
+        </div>
+        <div class="highlight highlight-yellow">
+          <p class="text-sm font-semibold text-yellow-300">🔴 Fluxo quando uma tarefa é rejeitada:</p>
+          <p class="text-sm text-slate-300 mt-1">
+            1. Supervisor rejeita e <strong>escreve o motivo</strong> (ex: "Foto muito escura, não consigo verificar")<br>
+            2. Colaborador recebe notificação com o motivo<br>
+            3. A tarefa fica marcada como ⛔ Rejeitada no celular do colaborador<br>
+            4. Colaborador clica em "Reexecutar", tira nova foto e envia novamente
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 7. COLABORADOR ────────────────────────── -->
+    <section id="s-colaborador">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-green-500/20 text-green-400">7</div>
+        <div>
+          <div class="section-title">👤 Como o Colaborador Usa o Sistema</div>
+          <div class="section-sub">Passo a passo completo de como executar uma tarefa pelo celular</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-5">
+        <div class="highlight highlight-green">
+          <p class="text-sm font-semibold text-green-300">📱 Interface mobile-first — feita para o celular</p>
+          <p class="text-sm text-slate-300 mt-1">O colaborador usa no próprio smartphone. Não precisa de computador.</p>
+        </div>
+        <div class="space-y-5">
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">1</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">Abrir o link e fazer login</h4>
+              <p class="text-sm text-slate-400">Acessar pelo celular com e-mail e senha fornecidos.</p>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">2</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">Ver as tarefas do turno</h4>
+              <p class="text-sm text-slate-400">O colaborador vê <strong>apenas as tarefas da sua área + turno</strong>, ordenadas por prioridade. Uma barra mostra o progresso.</p>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">3</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">Clicar em <span class="text-green-400">"Executar"</span> na tarefa desejada</h4>
+              <p class="text-sm text-slate-400">Abre a tela de registro. Se a tarefa veio de um POP, há um link para consultar o documento original.</p>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">4</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">📷 Tirar a foto <span class="text-red-400 text-sm font-normal">(OBRIGATÓRIO — sem isso não registra)</span></h4>
+              <p class="text-sm text-slate-400 mb-2">A câmera do celular abre automaticamente. Mínimo 1 foto, máximo 5.</p>
+              <div class="space-y-1 text-xs text-slate-300">
+                <p><i class="fas fa-camera text-green-400 w-5 inline"></i> Tocar na área → câmera abre</p>
+                <p><i class="fas fa-images text-blue-400 w-5 inline"></i> Ou escolher da galeria</p>
+                <p><i class="fas fa-eye text-slate-400 w-5 inline"></i> Preview antes de enviar</p>
+                <p><i class="fas fa-times text-red-400 w-5 inline"></i> Pode remover e tirar outra se ficou ruim</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">5</div><div class="step-line"></div></div>
+            <div class="flex-1 pb-4">
+              <h4 class="font-bold text-white">📝 Escrever a observação <span class="text-red-400 text-sm font-normal">(OBRIGATÓRIO — mínimo 10 caracteres)</span></h4>
+              <p class="text-sm text-slate-400 mb-1">Exemplos de boas observações:</p>
+              <div class="card2 p-3 text-xs text-slate-300 space-y-1">
+                <p class="italic">"Superf. higienizadas com hipoclorito 200ppm. Aguardou 15 min. Conforme."</p>
+                <p class="italic">"Temp. geladeira 3,8°C ✓. Freezer -19°C ✓. Nenhum produto vencido."</p>
+                <p class="italic">"Banheiros limpos. Papel e sabonete repostos. Lixeira esvaziada."</p>
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4"><div class="flex flex-col items-center"><div class="step-circle bg-green-500/20 text-green-400 text-base">6</div></div>
+            <div class="flex-1">
+              <h4 class="font-bold text-white">Clicar em <span class="text-green-400">"Confirmar Execução"</span></h4>
+              <p class="text-sm text-slate-400">A tarefa vira 🟢 Concluída. O supervisor recebe notificação automática com nome, área, horário e a observação escrita.</p>
+            </div>
+          </div>
+        </div>
+        <div class="highlight highlight-red">
+          <p class="text-sm font-semibold text-red-300">⛔ Se a tarefa for rejeitada:</p>
+          <p class="text-sm text-slate-300 mt-1">O colaborador recebe uma notificação com o motivo. A tarefa fica com botão "Reexecutar" — basta fazer novamente com nova foto e nova observação.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── 8. TREINAMENTO ────────────────────────── -->
+    <section id="s-treinamento">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-indigo-500/20 text-indigo-400">8</div>
+        <div>
+          <div class="section-title">🎓 Treinamento da Equipe</div>
+          <div class="section-sub">Cronograma de implantação e roteiro de treinamento presencial</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-6">
+
+        <!-- Cronograma -->
+        <div>
+          <h3 class="font-bold text-white mb-3">📅 Cronograma sugerido (1 semana)</h3>
+          <div class="space-y-2">
+            <div class="flex gap-3 card2 p-3"><div class="w-20 flex-shrink-0"><p class="text-xs font-bold text-indigo-400">Dia 1</p><p class="text-xs text-slate-500">Você (Admin)</p></div><p class="text-sm text-slate-300">Publicar o sistema + cadastrar usuários + fazer upload dos POPs em PDF</p></div>
+            <div class="flex gap-3 card2 p-3"><div class="w-20 flex-shrink-0"><p class="text-xs font-bold text-indigo-400">Dia 2</p><p class="text-xs text-slate-500">Admin + Sup.</p></div><p class="text-sm text-slate-300">Gerar checklists de todas as áreas + testar aprovações entre vocês</p></div>
+            <div class="flex gap-3 card2 p-3"><div class="w-20 flex-shrink-0"><p class="text-xs font-bold text-indigo-400">Dia 3</p><p class="text-xs text-slate-500">Supervisores</p></div><p class="text-sm text-slate-300">Treinamento de supervisores: dashboard, notificações, aprovar/rejeitar</p></div>
+            <div class="flex gap-3 card2 p-3"><div class="w-20 flex-shrink-0"><p class="text-xs font-bold text-indigo-400">Dia 4 manhã</p><p class="text-xs text-slate-500">Turno 1</p></div><p class="text-sm text-slate-300">Treinamento presencial de 15 min com cada área do Turno 1</p></div>
+            <div class="flex gap-3 card2 p-3"><div class="w-20 flex-shrink-0"><p class="text-xs font-bold text-indigo-400">Dia 4 tarde</p><p class="text-xs text-slate-500">Turno 2</p></div><p class="text-sm text-slate-300">Repetir o treinamento com todas as áreas do Turno 2</p></div>
+            <div class="flex gap-3 card2 p-3"><div class="w-20 flex-shrink-0"><p class="text-xs font-bold text-green-400">Dia 5</p><p class="text-xs text-slate-500">Todos</p></div><p class="text-sm text-slate-300">🚀 Primeiro dia real de uso — supervisores acompanham de perto e ajudam</p></div>
+            <div class="flex gap-3 card2 p-3"><div class="w-20 flex-shrink-0"><p class="text-xs font-bold text-slate-400">Dia 6–7</p><p class="text-xs text-slate-500">Todos</p></div><p class="text-sm text-slate-300">Monitoramento + ajustes de tarefas conforme feedback da equipe</p></div>
+          </div>
+        </div>
+
+        <hr class="border-slate-700">
+
+        <!-- Roteiro de treinamento -->
+        <div>
+          <h3 class="font-bold text-white mb-1">🎤 Roteiro de Treinamento Presencial — 15 minutos por grupo</h3>
+          <p class="text-sm text-slate-400 mb-4">Use com cada equipe de área/turno. Faça com todos com o celular na mão.</p>
+          <div class="space-y-3">
+            <div class="card2 p-4 border-l-2 border-indigo-500">
+              <p class="font-bold text-sm text-indigo-300 mb-2">⏱️ Min 0–2 — Apresentação</p>
+              <div class="bg-slate-800/50 rounded p-3 text-sm text-slate-300 italic border-l-2 border-slate-600">
+                "A partir de hoje vamos registrar as tarefas do turno pelo celular usando o OPS CHECK. É muito simples. O objetivo é ter comprovação com foto de tudo que foi feito. Isso protege vocês e o estabelecimento em caso de fiscalização."
+              </div>
+            </div>
+            <div class="card2 p-4 border-l-2 border-blue-500">
+              <p class="font-bold text-sm text-blue-300 mb-2">⏱️ Min 2–5 — Login e navegação</p>
+              <div class="space-y-1 text-sm text-slate-300">
+                <p>• Abrir o link no celular de um voluntário como demonstração</p>
+                <p>• Digitar o e-mail e senha criados para esse funcionário</p>
+                <p>• Mostrar a tela com as tarefas do turno dele</p>
+                <p>• Pedir para todos fazerem login no próprio celular</p>
+                <p>• Ensinar a salvar na tela inicial (favorito/atalho)</p>
+              </div>
+            </div>
+            <div class="card2 p-4 border-l-2 border-green-500">
+              <p class="font-bold text-sm text-green-300 mb-2">⏱️ Min 5–10 — Demonstração ao vivo</p>
+              <div class="space-y-1 text-sm text-slate-300">
+                <p>• Escolher uma tarefa qualquer da lista</p>
+                <p>• Clicar em "Executar"</p>
+                <p>• Tirar foto ao vivo de algo próximo (ex: bancada, equipamento)</p>
+                <p>• Escrever uma observação de exemplo</p>
+                <p>• Confirmar e mostrar a tarefa virando 🟢 Concluída</p>
+                <p>• Mostrar a notificação que chegou para o supervisor</p>
+              </div>
+            </div>
+            <div class="card2 p-4 border-l-2 border-yellow-500">
+              <p class="font-bold text-sm text-yellow-300 mb-2">⏱️ Min 10–13 — Prática individual</p>
+              <div class="space-y-1 text-sm text-slate-300">
+                <p>• Cada funcionário executa uma tarefa real no próprio celular</p>
+                <p>• Tire dúvidas de cada um enquanto praticam</p>
+                <p>• Quem tiver dificuldade pode fazer em dupla com colega</p>
+              </div>
+            </div>
+            <div class="card2 p-4 border-l-2 border-red-500">
+              <p class="font-bold text-sm text-red-300 mb-2">⏱️ Min 13–15 — Regras e encerramento</p>
+              <div class="bg-slate-800/50 rounded p-3 text-sm text-slate-300 italic border-l-2 border-slate-600">
+                "Três regras: (1) Foto é OBRIGATÓRIA — sem foto não registra. (2) Escreva pelo menos uma frase na observação. (3) Registre na hora que fizer, não depois. Se a tarefa for rejeitada, você recebe aviso e precisa refazer. Alguma dúvida?"
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-slate-700">
+
+        <!-- Material de apoio -->
+        <div>
+          <h3 class="font-bold text-white mb-3">🖨️ Cartaz para imprimir e colar nas áreas</h3>
+          <div class="max-w-sm">
+            <div class="bg-white text-gray-900 rounded-xl p-5 text-sm" style="font-family:monospace">
+              <div class="text-center border-b-2 border-gray-300 pb-3 mb-3">
+                <div class="text-2xl mb-1">📋</div>
+                <div class="font-black text-lg">OPS CHECK</div>
+                <div class="text-xs text-gray-500">Como registrar uma tarefa</div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex gap-2"><span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">1</span><span>Abra o link no celular e faça login</span></div>
+                <div class="flex gap-2"><span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">2</span><span>Encontre a tarefa na lista</span></div>
+                <div class="flex gap-2"><span class="w-6 h-6 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">3</span><span>Clique em "Executar"</span></div>
+                <div class="flex gap-2"><span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">4</span><span><strong>📷 TIRE UMA FOTO</strong> (obrigatório)</span></div>
+                <div class="flex gap-2"><span class="w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">5</span><span><strong>✍️ ESCREVA A OBSERVAÇÃO</strong> (mín. 10 letras)</span></div>
+                <div class="flex gap-2"><span class="w-6 h-6 rounded-full bg-green-600 text-white flex items-center justify-center text-xs font-bold flex-shrink-0">6</span><span>Clique em "Confirmar Execução"</span></div>
+              </div>
+              <div class="mt-3 pt-3 border-t-2 border-gray-300 text-center">
+                <div class="font-black text-red-600">SEM FOTO = NÃO REGISTRA ❌</div>
+                <div class="text-xs text-gray-400 mt-1">Dúvidas? Chame o supervisor.</div>
+              </div>
+            </div>
+            <button onclick="window.print()" class="mt-2 w-full text-center text-xs text-blue-400 hover:underline cursor-pointer"><i class="fas fa-print"></i> Imprimir este guia</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── FAQ ───────────────────────────────────── -->
+    <section id="s-faq">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="step-circle bg-slate-500/20 text-slate-400 text-xl font-black">?</div>
+        <div>
+          <div class="section-title">❓ Perguntas Frequentes</div>
+          <div class="section-sub">Dúvidas de gestores e funcionários</div>
+        </div>
+      </div>
+      <div class="card p-6 space-y-2">
+        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-3">Para gestores:</p>
+        <div id="faq-gestores" class="space-y-2">
+        </div>
+        <p class="text-xs text-slate-500 font-semibold uppercase tracking-wider mb-3 mt-5">Para funcionários:</p>
+        <div id="faq-func" class="space-y-2">
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-8 border-t border-slate-700">
+      <div class="inline-flex items-center gap-2 mb-3">
+        <i class="fas fa-clipboard-check text-blue-400 text-2xl"></i>
+        <span class="font-bold text-xl">OPS CHECK</span>
+      </div>
+      <p class="text-slate-400 text-sm">Sistema de Gestão Operacional para Restaurantes e Estabelecimentos</p>
+      <a href="index.html" class="inline-flex items-center gap-2 mt-4 px-6 py-2.5 bg-blue-600 hover:bg-blue-500 rounded-xl text-white font-semibold transition">
+        <i class="fas fa-arrow-left"></i> Voltar ao App
+      </a>
+
+      <!-- Licença -->
+      <div class="mt-8 pt-6 border-t border-slate-800">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-slate-500">
+          <span>
+            <i class="fas fa-lock text-blue-500"></i>
+            <strong class="text-slate-400">Uso exclusivo</strong> — Licenciado para uso interno
+          </span>
+          <span class="hidden sm:inline text-slate-700">|</span>
+          <span>
+            <strong class="text-slate-400">Administra Simples</strong> &copy; 2026
+          </span>
+          <span class="hidden sm:inline text-slate-700">|</span>
+          <button onclick="openTermoGuia()" style="background:none;border:none;color:#475569;cursor:pointer;text-decoration:underline;font-size:12px;padding:0" class="hover:text-slate-300 transition">
+            <i class="fas fa-file-contract"></i> Termo de Licença de Uso
+          </button>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+// FAQ data
+const faqGestores = [
+  ['O sistema funciona sem internet?','Não — é necessário conexão (4G ou Wi-Fi) para carregar e enviar dados. Em áreas sem sinal, o funcionário deve ir a um local com conexão.'],
+  ['Os dados são seguros? Quem vê as fotos?','Os dados ficam nos servidores do Genspark. Apenas usuários com login cadastrado acessam o sistema. Fotos são visíveis apenas para o colaborador que enviou e para supervisores/admin.'],
+  ['Posso ter mais de um supervisor?','Sim! Crie quantos usuários com perfil "Supervisor" precisar. Todos recebem notificações das tarefas concluídas.'],
+  ['Como apago uma tarefa que não preciso mais?','Tarefas → clique no ícone de lixeira. A tarefa é desativada (não apagada), preservando o histórico de execuções anteriores.'],
+  ['O mesmo login pode ser usado em dois celulares?','Sim, o sistema não bloqueia isso. Mas recomendamos um usuário por pessoa para rastreabilidade correta.'],
+  ['O sistema envia e-mail para o supervisor?','Atualmente as notificações são in-app (dentro do sistema). Para alertas por e-mail ou WhatsApp seria necessária integração adicional.'],
+  ['O PDF fica salvo para sempre?','Sim, enquanto o projeto estiver publicado. Recomendamos também guardar uma cópia física dos PDFs dos POPs.'],
+  ['Como sei se o sistema está funcionando após publicar?','Acesse o link, faça login com admin@opscheck.com / admin123 e você verá o dashboard com dados de demonstração.'],
+];
+
+const faqFunc = [
+  ['Esqueci minha senha, o que faço?','Fale com o supervisor ou gerente. Eles acessam Usuários → editar seu perfil → nova senha.'],
+  ['Minha tarefa não aparece. Por quê?','Sua área ou turno pode estar incorreto. Fale com o gerente para corrigir no seu cadastro.'],
+  ['Posso usar no computador em vez do celular?','Sim! Funciona em qualquer navegador. Mas o celular é mais prático para tirar as fotos na hora.'],
+  ['Preciso fazer login toda vez?','Não — o sistema lembra o login. Só entra novamente se você sair ou limpar o histórico do navegador.'],
+  ['A foto ficou escura. Preciso tirar outra?','Sim, de preferência. Uma boa foto com iluminação adequada é essencial para aprovação do supervisor.'],
+  ['Posso executar tarefas de outra área?','Não. O sistema mostra apenas as tarefas da sua área e turno específico.'],
+  ['O que acontece se eu esquecer de registrar?','A tarefa fica como 🔴 Pendente e o supervisor é notificado. Sempre registre no momento que executar.'],
+  ['Posso ver o manual/POP de referência?','Sim! No card da tarefa, se ela veio de um POP, há o link "Ver POP". Clique para abrir o documento.'],
+];
+
+function buildFaq(data, containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = data.map(([q, a], i) => `
+    <div>
+      <button class="accordion-btn" onclick="toggleFaq('${containerId}-${i}')">
+        <span class="text-sm">❓ ${q}</span>
+        <i class="fas fa-chevron-down text-slate-400 text-xs transition-transform" id="faq-icon-${containerId}-${i}"></i>
+      </button>
+      <div class="accordion-body" id="faq-body-${containerId}-${i}">
+        <p class="text-sm text-slate-300">💡 ${a}</p>
+      </div>
+    </div>`).join('');
+}
+
+function toggleFaq(id) {
+  const body = document.getElementById('faq-body-' + id);
+  const icon = document.getElementById('faq-icon-' + id);
+  if (!body) return;
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  if (icon) icon.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+
+// Scroll spy
+window.addEventListener('scroll', () => {
+  const ids = ['s-publicar','s-acesso','s-config','s-pops','s-checklist','s-supervisor','s-colaborador','s-treinamento','s-faq'];
+  const links = document.querySelectorAll('aside .nav-link');
+  let active = '';
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el && el.getBoundingClientRect().top < 130) active = id;
+  }
+  links.forEach(link => {
+    const href = link.getAttribute('href')?.replace('#','');
+    link.classList.toggle('active', href === active);
+  });
+});
+
+// Init
+buildFaq(faqGestores, 'faq-gestores');
+buildFaq(faqFunc, 'faq-func');
+
+// Termo de Licença no Guia
+function openTermoGuia() {
+  const existing = document.getElementById('guia-termo-modal');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'guia-termo-modal';
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';
+  overlay.onclick = (e) => { if (e.target === overlay) overlay.remove(); };
+
+  overlay.innerHTML = `
+    <div style="background:#1E293B;border:1px solid #334155;border-radius:16px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;font-family:'Inter',sans-serif">
+      <div style="padding:24px 24px 0 24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+          <div style="width:44px;height:44px;border-radius:12px;background:rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <i class="fas fa-file-contract" style="color:#60A5FA;font-size:18px"></i>
+          </div>
+          <div style="flex:1">
+            <h2 style="font-weight:700;color:white;font-size:18px;margin:0">Termo de Licença de Uso</h2>
+            <p style="font-size:12px;color:#94A3B8;margin:2px 0 0 0">OPS CHECK — Administra Simples</p>
+          </div>
+          <button onclick="document.getElementById('guia-termo-modal').remove()" style="background:none;border:none;color:#94A3B8;cursor:pointer;font-size:20px;padding:4px;line-height:1">×</button>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;max-height:60vh;overflow-y:auto;padding-right:4px">
+          <div style="background:#263244;border:1px solid #334155;border-left:3px solid #3B82F6;border-radius:10px;padding:16px">
+            <p style="font-size:11px;font-weight:700;color:#93C5FD;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 8px 0">Natureza do Licenciamento</p>
+            <p style="font-size:13px;color:#CBD5E1;margin:0">O sistema <strong style="color:white">"OPS CHECK"</strong>, desenvolvido por <strong style="color:white">Administra Simples</strong>, é licenciado, não vendido. O cliente possui direito de uso <strong>limitado, não exclusivo e intransferível</strong>, restrito ao estabelecimento contratado.</p>
+          </div>
+          <div style="background:#263244;border:1px solid #334155;border-left:3px solid #EF4444;border-radius:10px;padding:16px">
+            <p style="font-size:11px;font-weight:700;color:#FCA5A5;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 12px 0">É expressamente proibido:</p>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;gap:8px;align-items:flex-start"><i class="fas fa-times-circle" style="color:#EF4444;flex-shrink:0;margin-top:2px;font-size:12px"></i><p style="font-size:13px;color:#CBD5E1;margin:0">Copiar, reproduzir ou distribuir o sistema</p></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><i class="fas fa-times-circle" style="color:#EF4444;flex-shrink:0;margin-top:2px;font-size:12px"></i><p style="font-size:13px;color:#CBD5E1;margin:0">Revender ou sublicenciar</p></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><i class="fas fa-times-circle" style="color:#EF4444;flex-shrink:0;margin-top:2px;font-size:12px"></i><p style="font-size:13px;color:#CBD5E1;margin:0">Modificar sem autorização prévia</p></div>
+              <div style="display:flex;gap:8px;align-items:flex-start"><i class="fas fa-times-circle" style="color:#EF4444;flex-shrink:0;margin-top:2px;font-size:12px"></i><p style="font-size:13px;color:#CBD5E1;margin:0">Compartilhar acesso com terceiros não autorizados</p></div>
+            </div>
+          </div>
+          <div style="background:#263244;border:1px solid #334155;border-left:3px solid #EAB308;border-radius:10px;padding:16px">
+            <p style="font-size:11px;font-weight:700;color:#FDE047;text-transform:uppercase;letter-spacing:0.05em;margin:0 0 8px 0">Penalidades</p>
+            <p style="font-size:13px;color:#CBD5E1;margin:0">O descumprimento destas condições implicará na <strong style="color:#FDE047">suspensão imediata do acesso</strong>, sem prejuízo das medidas legais cabíveis.</p>
+          </div>
+          <div style="background:#263244;border:1px solid #475569;border-radius:10px;padding:16px;text-align:center">
+            <div style="width:40px;height:40px;border-radius:50%;background:rgba(59,130,246,0.2);display:flex;align-items:center;justify-content:center;margin:0 auto 8px auto">
+              <i class="fas fa-shield-alt" style="color:#60A5FA"></i>
+            </div>
+            <p style="font-weight:700;color:white;margin:0">Administra Simples</p>
+            <p style="font-size:11px;color:#94A3B8;margin:4px 0 0 0">Todos os direitos reservados.</p>
+            <p style="font-size:11px;color:#64748B;margin:6px 0 0 0">OPS CHECK © 2026 — Uso exclusivo licenciado</p>
+          </div>
+        </div>
+      </div>
+      <div style="padding:16px 24px 24px 24px">
+        <button onclick="document.getElementById('guia-termo-modal').remove()" style="width:100%;background:#3B82F6;color:white;border:none;border-radius:8px;padding:12px;font-weight:600;font-size:14px;cursor:pointer">
+          <i class="fas fa-check"></i> Li e entendi
+        </button>
+      </div>
+    </div>`;
+
+  document.body.appendChild(overlay);
+}
+</script>
+</body>
+</html>
